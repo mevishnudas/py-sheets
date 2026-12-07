@@ -3,8 +3,8 @@ import io
 import pytest
 from openpyxl import load_workbook
 
-from py_sheets import HtmlToExcel, convert_value, html_to_excel, parse_tables, read_tables
-from py_sheets.cli import main
+from html_sheets import HtmlToExcel, convert_value, html_to_excel, parse_tables, read_tables
+from html_sheets.cli import main
 
 SIMPLE = """
 <table id="people">
@@ -148,7 +148,7 @@ def test_to_bytes():
 
 
 def test_parse_color_formats():
-    from py_sheets.styles import parse_color, style_colors
+    from html_sheets.styles import parse_color, style_colors
 
     assert parse_color("#f00") == "FF0000"
     assert parse_color("#00ff0080") == "7FFF7F"  # 50% alpha blended onto white

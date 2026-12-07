@@ -1,4 +1,4 @@
-"""py-sheets: convert HTML tables to Excel (.xlsx) files."""
+"""html-sheets: convert HTML tables to Excel (.xlsx) files."""
 
 from .converter import HtmlToExcel, convert_value, html_to_excel, load_html, read_tables
 from .parser import Cell, Table, parse_tables

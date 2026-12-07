@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from py_sheets import HtmlToExcel, html_to_excel, read_tables
+from html_sheets import HtmlToExcel, html_to_excel, read_tables
 
 here = Path(__file__).parent
 sample = here / "sample.html"

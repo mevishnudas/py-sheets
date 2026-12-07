@@ -1,4 +1,4 @@
-"""Command-line interface: ``py-sheets page.html -o tables.xlsx``."""
+"""Command-line interface: ``html-sheets page.html -o tables.xlsx``."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from .converter import HtmlToExcel, read_tables
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="py-sheets",
+        prog="html-sheets",
         description="Convert the tables in an HTML file or URL to an Excel workbook.",
     )
     p.add_argument("source", help="HTML file path, URL, or '-' to read from stdin")
@@ -68,7 +68,7 @@ def main(argv: list[str] | None = None) -> int:
         converter.convert(source, output, tables=args.tables, match=args.match,
                           sheet_names=args.sheet_names, encoding=args.encoding)
     except (OSError, ValueError, IndexError) as exc:
-        print(f"py-sheets: error: {exc}", file=sys.stderr)
+        print(f"html-sheets: error: {exc}", file=sys.stderr)
         return 1
 
     print(f"Saved {output}")

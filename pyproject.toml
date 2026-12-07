@@ -1,27 +1,37 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "py-sheets"
+name = "html-sheets"
 version = "0.1.0"
 description = "Convert HTML tables to Excel (.xlsx), with merged cells, number detection and styling."
 readme = "README.md"
 requires-python = ">=3.8"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Vishnu Das" }]
 dependencies = ["openpyxl>=3.0"]
 keywords = ["html", "table", "excel", "xlsx", "converter"]
 classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
+    "Topic :: Office/Business :: Financial :: Spreadsheet",
+    "Topic :: Text Processing :: Markup :: HTML",
 ]
+
+[project.urls]
+Homepage = "https://github.com/mevishnudas/py-sheets"
+Source = "https://github.com/mevishnudas/py-sheets"
+Issues = "https://github.com/mevishnudas/py-sheets/issues"
 
 [project.optional-dependencies]
 dev = ["pytest>=7"]
 
 [project.scripts]
-py-sheets = "py_sheets.cli:main"
+html-sheets = "html_sheets.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

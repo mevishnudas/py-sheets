@@ -1,4 +1,4 @@
-# py-sheets
+# html-sheets
 
 Convert HTML tables to Excel (`.xlsx`) files with a single function call or from the command line.
 
@@ -14,26 +14,28 @@ Convert HTML tables to Excel (`.xlsx`) files with a single function call or from
 
 ## Installation
 
-From the project folder:
+```bash
+pip install html-sheets
+```
+
+For development, from a clone of the repository:
 
 ```bash
-pip install .
-# or, for development (editable install plus pytest)
-pip install -e ".[dev]"
+pip install -e ".[dev]"   # editable install plus pytest
 ```
 
 Requires Python 3.8 or newer.
 
-The package is installed as `py-sheets` but imported as `py_sheets`, because Python names cannot contain hyphens:
+The package is installed as `html-sheets` but imported as `html_sheets`, because Python names cannot contain hyphens:
 
 ```python
-import py_sheets
+import html_sheets
 ```
 
 ## Quick start
 
 ```python
-from py_sheets import html_to_excel
+from html_sheets import html_to_excel
 
 html = """
 <table>
@@ -97,7 +99,7 @@ html_to_excel("page.html", "out.xlsx", single_sheet=True, include_caption=True, 
 
 ### Colours
 
-Colours come only from the HTML's inline `style` attributes. py-sheets adds none of its own, so a table without inline colours gives a plain sheet.
+Colours come only from the HTML's inline `style` attributes. html-sheets adds none of its own, so a table without inline colours gives a plain sheet.
 
 ```html
 <table style="color: #333">
@@ -117,7 +119,7 @@ Colours come only from the HTML's inline `style` attributes. py-sheets adds none
 ### Reusing a converter
 
 ```python
-from py_sheets import HtmlToExcel
+from html_sheets import HtmlToExcel
 
 converter = HtmlToExcel(include_caption=True, borders=False)
 converter.convert("january.html", "january.xlsx")
@@ -129,7 +131,7 @@ data = converter.to_bytes("<table>...</table>")   # .xlsx as bytes, e.g. for an 
 ### Working with the parsed tables
 
 ```python
-from py_sheets import read_tables, HtmlToExcel
+from html_sheets import read_tables, HtmlToExcel
 
 tables = read_tables("page.html")
 for t in tables:
@@ -154,10 +156,10 @@ buf.seek(0)   # send buf as the response body
 
 ### Django
 
-Install into your Django project from GitHub:
+Install it into your Django project:
 
 ```bash
-pip install git+https://github.com/mevishnudas/py-sheets.git
+pip install html-sheets
 ```
 
 Write the table as a normal Django template. You can reuse the one that shows the table on your site. Inline `style` colours carry over into Excel.
@@ -188,7 +190,7 @@ Render it in a view and return the workbook as a download:
 from django.http import HttpResponse
 from django.template.loader import render_to_string
 
-from py_sheets import HtmlToExcel
+from html_sheets import HtmlToExcel
 
 from .models import Sale
 
@@ -230,21 +232,21 @@ The conversion runs inside the request and builds the file in memory. For very l
 
 ## Command line
 
-Installing the package adds a `py-sheets` command. You can also run `python -m py_sheets`.
+Installing the package adds a `html-sheets` command. You can also run `python -m html_sheets`.
 
 ```bash
-py-sheets page.html                        # writes page.xlsx
-py-sheets page.html -o report.xlsx
-py-sheets https://example.com/stats -o stats.xlsx
-py-sheets page.html --list                 # show the tables found
-py-sheets page.html -t 0 -t 2              # only tables 0 and 2
-py-sheets page.html -m "Revenue"           # only tables containing "Revenue"
-py-sheets page.html -s Sales -s Costs      # sheet names
-py-sheets page.html --single-sheet --caption
-cat page.html | py-sheets - -o out.xlsx    # read from stdin
+html-sheets page.html                      # writes page.xlsx
+html-sheets page.html -o report.xlsx
+html-sheets https://example.com/stats -o stats.xlsx
+html-sheets page.html --list               # show the tables found
+html-sheets page.html -t 0 -t 2            # only tables 0 and 2
+html-sheets page.html -m "Revenue"         # only tables containing "Revenue"
+html-sheets page.html -s Sales -s Costs    # sheet names
+html-sheets page.html --single-sheet --caption
+cat page.html | html-sheets - -o out.xlsx  # read from stdin
 ```
 
-Other flags: `--no-numbers`, `--no-style`, `--no-borders`, `--no-colors`, `--no-freeze`, `--encoding`, `--version`. Run `py-sheets -h` for the full list.
+Other flags: `--no-numbers`, `--no-style`, `--no-borders`, `--no-colors`, `--no-freeze`, `--encoding`, `--version`. Run `html-sheets -h` for the full list.
 
 ## How values are converted
 
@@ -273,7 +275,7 @@ Plain numbers such as `9876543210` (a phone number) do become numbers. To keep e
 ## Project layout
 
 ```
-src/py_sheets/
+src/html_sheets/
     __init__.py     public API
     parser.py       HTML -> Table/Cell objects (standard library only)
     styles.py       colours from inline style attributes

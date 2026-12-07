@@ -57,7 +57,7 @@ def load_html(source: Source, encoding: str = "utf-8", timeout: float = 30) -> s
     if stripped.lower().startswith(("http://", "https://")) and not any(
         ch in stripped for ch in "<\n "
     ):
-        req = urllib.request.Request(stripped, headers={"User-Agent": "py-sheets"})
+        req = urllib.request.Request(stripped, headers={"User-Agent": "html-sheets"})
         with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310
             charset = resp.headers.get_content_charset() or encoding
             return resp.read().decode(charset, errors="replace")
