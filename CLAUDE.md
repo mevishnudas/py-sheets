@@ -34,5 +34,6 @@ python examples/basic_usage.py
 - **Single runtime dependency: openpyxl.** Don't add others. The parser must stay standard-library only.
 - **No built-in colours.** Fills and font colours come only from the HTML's inline styles; don't add default colours.
 - **The version lives in two places**, `pyproject.toml` and `__version__` in `src/html_sheets/__init__.py`. Update both together.
+- **Releases:** publishing a GitHub release runs `.github/workflows/publish.yml`, which tests, builds and uploads to PyPI via trusted publishing (no token). PyPI rejects a version that was already uploaded, so bump the version first.
 - **Public API changes** need `__all__` and the README updated with them.
 - **Tests write workbooks to `io.BytesIO`** and read them back with `openpyxl.load_workbook` (see the `wb_from` helper). Don't write `.xlsx` files to disk. `*.xlsx` is gitignored.
