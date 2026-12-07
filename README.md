@@ -141,7 +141,7 @@ wb["Sales"]["A1"].comment = None
 wb.save("custom.xlsx")
 ```
 
-Each `Table` holds `rows` (lists of `Cell`), `caption`, `id` and `header_rows`. Each `Cell` holds `text`, `colspan`, `rowspan`, `is_header` and `href`.
+Each `Table` holds `rows` (lists of `Cell`), `caption`, `id` and `header_rows`. Each `Cell` holds `text`, `colspan`, `rowspan`, `is_header`, `href`, `bg_color` and `color`.
 
 ### Saving to memory (web apps)
 
@@ -151,6 +151,82 @@ buf = io.BytesIO()
 html_to_excel(html, buf)
 buf.seek(0)   # send buf as the response body
 ```
+
+### Django
+
+Install into your Django project from GitHub:
+
+```bash
+pip install git+https://github.com/mevishnudas/py-sheets.git
+```
+
+Write the table as a normal Django template. You can reuse the one that shows the table on your site. Inline `style` colours carry over into Excel.
+
+```html
+<!-- templates/reports/sales_table.html -->
+<table>
+  <caption>Sales</caption>
+  <thead style="background-color: #1f4e78; color: white">
+    <tr><th>Region</th><th>Revenue</th><th>Growth</th></tr>
+  </thead>
+  <tbody>
+    {% for sale in sales %}
+    <tr>
+      <td>{{ sale.region }}</td>
+      <td>{{ sale.revenue }}</td>
+      <td{% if sale.growth < 0 %} style="color: #c00000"{% endif %}>{{ sale.growth }}%</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+```
+
+Render it in a view and return the workbook as a download:
+
+```python
+# reports/views.py
+from django.http import HttpResponse
+from django.template.loader import render_to_string
+
+from py_sheets import HtmlToExcel
+
+from .models import Sale
+
+XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+
+
+def export_sales(request):
+    html = render_to_string("reports/sales_table.html", {"sales": Sale.objects.all()})
+    data = HtmlToExcel().to_bytes(html.encode())  # bytes: always read as HTML
+    response = HttpResponse(data, content_type=XLSX)
+    response["Content-Disposition"] = 'attachment; filename="sales.xlsx"'
+    return response
+```
+
+```python
+# reports/urls.py
+from django.urls import path
+
+from . import views
+
+urlpatterns = [
+    path("sales/export/", views.export_sales, name="export_sales"),
+]
+```
+
+Converting a file a user uploads works the same way, because `request.FILES[...]` is a file object:
+
+```python
+def convert_upload(request):
+    data = HtmlToExcel().to_bytes(request.FILES["page"])
+    response = HttpResponse(data, content_type=XLSX)
+    response["Content-Disposition"] = 'attachment; filename="tables.xlsx"'
+    return response
+```
+
+Pass the HTML as **bytes** (`html.encode()`) or a file object, never as a plain `str`. A string is guessed to be a URL, HTML or a file path (see [Other sources](#other-sources)). A string from a user could therefore make your server fetch a URL or read one of its own files, and an empty rendered template would be read as a file path. `HtmlToExcel().to_workbook(parse_tables(html))` also avoids the guess.
+
+The conversion runs inside the request and builds the file in memory. For very large exports, run it in a background task (for example with Celery) instead.
 
 ## Command line
 
